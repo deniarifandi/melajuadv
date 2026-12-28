@@ -19,6 +19,56 @@ class App extends BaseConfig
     public string $baseURL = 'http://localhost:8080/';
 
     /**
+     * Sesuaikan baseURL secara otomatis dengan request web saat ini
+     * (skema http/https, host, dan subfolder) agar tidak terjadi mixed content
+     * ketika aplikasi diakses lewat HTTPS atau domain yang berbeda dari .env.
+     * Untuk CLI (spark), nilai baseURL dari .env/default tetap dipakai.
+     */
+    public function __construct()
+    {
+        parent::__construct();
+
+        if (PHP_SAPI === 'cli' || empty($_SERVER['HTTP_HOST'])) {
+            return;
+        }
+
+        $host = trim((string) ($_SERVER['HTTP_X_FORWARDED_HOST'] ?? $_SERVER['HTTP_HOST']));
+        if (str_contains($host, ',')) {
+            $host = trim(explode(',', $host)[0]);
+        }
+
+        if (! preg_match('/^[A-Za-z0-9.\-:\[\]]+$/', $host)) {
+            return;
+        }
+
+        $scheme = 'http';
+        if ((! empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off')
+            || (isset($_SERVER['SERVER_PORT']) && (int) $_SERVER['SERVER_PORT'] === 443)
+            || (isset($_SERVER['HTTP_X_FORWARDED_SSL']) && strtolower((string) $_SERVER['HTTP_X_FORWARDED_SSL']) === 'on')
+        ) {
+            $scheme = 'https';
+        }
+
+        if (! empty($_SERVER['HTTP_X_FORWARDED_PROTO'])) {
+            $forwardedProto = strtolower(trim(explode(',', (string) $_SERVER['HTTP_X_FORWARDED_PROTO'])[0]));
+            if (in_array($forwardedProto, ['http', 'https'], true)) {
+                $scheme = $forwardedProto;
+            }
+        }
+
+        $basePath = '/';
+        $scriptName = (string) ($_SERVER['SCRIPT_NAME'] ?? '');
+        if ($scriptName !== '') {
+            $dir = str_replace('\\', '/', dirname($scriptName));
+            if ($dir !== '' && $dir !== '/' && $dir !== '.') {
+                $basePath = '/' . trim($dir, '/') . '/';
+            }
+        }
+
+        $this->baseURL = $scheme . '://' . $host . $basePath;
+    }
+
+    /**
      * Allowed Hostnames in the Site URL other than the hostname in the baseURL.
      * If you want to accept multiple Hostnames, set this.
      *
