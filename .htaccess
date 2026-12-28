@@ -1,0 +1,26 @@
+# Arahkan semua request ke folder public/ tanpa perlu mengetik /public di URL.
+# File ini dipakai saat document root mengarah ke folder project (bukan ke public/).
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Tolak akses langsung ke file/folder internal aplikasi
+    RewriteRule ^(?:app|system|tests|writable|vendor|\.git)(?:/|$) - [F,L]
+    RewriteRule ^(?:composer\.(?:json|lock)|env|\.env.*|phpunit\..*|preload\.php|spark|README\.md|LICENSE)$ - [F,L]
+
+    # Request yang memang sudah menuju public/ dibiarkan (hindari rewrite ganda)
+    RewriteRule ^public(?:/|$) - [L]
+
+    # Root atau folder -> tampilkan front controller di public/
+    RewriteRule ^$ public/index.php [L,QSA]
+
+    # Request lainnya -> arahkan ke public/
+    RewriteRule ^(.*)$ public/$1 [L,QSA]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    # Tanpa mod_rewrite, minimal lindungi file/folder internal
+    <FilesMatch "^(composer\.(json|lock)|env|\.env.*|phpunit\..*|preload\.php|spark|README\.md|LICENSE)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>

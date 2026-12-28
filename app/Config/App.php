@@ -59,9 +59,23 @@ class App extends BaseConfig
         $basePath = '/';
         $scriptName = (string) ($_SERVER['SCRIPT_NAME'] ?? '');
         if ($scriptName !== '') {
-            $dir = str_replace('\\', '/', dirname($scriptName));
-            if ($dir !== '' && $dir !== '/' && $dir !== '.') {
-                $basePath = '/' . trim($dir, '/') . '/';
+            $scriptDir = trim(str_replace('\\', '/', dirname($scriptName)), '/');
+
+            if ($scriptDir !== '' && $scriptDir !== '.') {
+                $publicPrefix = '/' . $scriptDir;
+                $requestPath  = (string) (parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH) ?? '/');
+                $requestPath  = '/' . ltrim($requestPath, '/');
+
+                if ($requestPath === $publicPrefix || str_starts_with($requestPath, $publicPrefix . '/')) {
+                    // Diakses langsung lewat .../public/
+                    $basePath = $publicPrefix . '/';
+                } elseif (basename($scriptDir) === 'public') {
+                    // Diakses lewat .htaccess root (rewrite ke public/) tanpa /public di URL
+                    $parent   = str_replace('\\', '/', dirname($publicPrefix));
+                    $basePath = ($parent === '/' || $parent === '' ? '' : $parent) . '/';
+                } else {
+                    $basePath = $publicPrefix . '/';
+                }
             }
         }
 
