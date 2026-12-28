@@ -371,3 +371,9 @@
 /* Kartu tarif dinamis dari admin */
 .pricing-grid .price-card:before{content:none!important}
 .pricing-grid .price-card .tag{margin-top:0}
+
+/* Nav desktop sedikit lebih rapat karena ada tautan Artikel */
+@media (min-width:901px){
+  .nav{gap:16px}
+  .nav a{font-size:11.5px}
+}

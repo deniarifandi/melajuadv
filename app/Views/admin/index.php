@@ -39,6 +39,16 @@
       <a class="btn btn-sm" href="<?= base_url('admin/ulasan/new') ?>">Tambah</a>
     </div>
   </section>
+
+  <section class="stat">
+    <h2>Artikel</h2>
+    <p>Artikel dan panduan di halaman <code>/artikel</code>.</p>
+    <div class="big"><?= (int) $stats['artikel_publish'] ?> <small>/ <?= (int) $stats['artikel_total'] ?> terbit</small></div>
+    <div class="form-actions">
+      <a class="btn btn-cyan btn-sm" href="<?= base_url('admin/artikel') ?>">Kelola Artikel</a>
+      <a class="btn btn-sm" href="<?= base_url('admin/artikel/new') ?>">Tulis</a>
+    </div>
+  </section>
 </div>
 
 <div class="panel" style="padding:24px;margin-top:20px">

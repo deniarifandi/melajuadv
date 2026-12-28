@@ -38,7 +38,7 @@
     .flash{margin-bottom:16px;padding:12px 15px;font-size:13px;border:1px solid transparent;border-radius:4px}
     .flash.ok{border-color:rgba(67,217,139,.45);background:rgba(67,217,139,.1);color:#c2f3d8}
     .flash.err{border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.1);color:#ffd0d0}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
     .stat{padding:24px;border:1px solid rgba(0,201,255,.24);background:linear-gradient(145deg,rgba(0,201,255,.08),var(--panel) 60%);position:relative;overflow:hidden}
     .stat:before{content:"";position:absolute;left:0;top:0;width:34px;height:2px;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
     .stat h2{font-family:"Space Grotesk",sans-serif;font-size:22px;margin:0 0 4px}
@@ -101,6 +101,7 @@
       <a class="<?= str_starts_with($currentPath, 'admin/tarif') ? 'active' : '' ?>" href="<?= base_url('admin/tarif') ?>">Tarif</a>
       <a class="<?= str_starts_with($currentPath, 'admin/galeri') ? 'active' : '' ?>" href="<?= base_url('admin/galeri') ?>">Galeri</a>
       <a class="<?= str_starts_with($currentPath, 'admin/ulasan') ? 'active' : '' ?>" href="<?= base_url('admin/ulasan') ?>">Ulasan</a>
+      <a class="<?= str_starts_with($currentPath, 'admin/artikel') ? 'active' : '' ?>" href="<?= base_url('admin/artikel') ?>">Artikel</a>
       <a class="<?= str_starts_with($currentPath, 'admin/update') ? 'active' : '' ?>" href="<?= base_url('admin/update') ?>">Update</a>
     </nav>
     <div class="top-actions">

@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\ArtikelModel;
 use App\Models\GaleriModel;
 use App\Models\PaketTarifModel;
 use App\Models\UlasanModel;
@@ -74,8 +75,8 @@ class Home extends BaseController
             }
         }
 
-        $url          = rtrim(base_url('/'), '/') . '/';
-        $lastmodW3c   = $lastmod !== null ? date('c', strtotime($lastmod)) : date('c');
+        $url        = rtrim(base_url('/'), '/') . '/';
+        $lastmodW3c = $lastmod !== null ? date('c', strtotime($lastmod)) : date('c');
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
             . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n"
@@ -84,8 +85,28 @@ class Home extends BaseController
             . '    <lastmod>' . $lastmodW3c . '</lastmod>' . "\n"
             . '    <changefreq>weekly</changefreq>' . "\n"
             . '    <priority>1.0</priority>' . "\n"
-            . '  </url>' . "\n"
-            . '</urlset>' . "\n";
+            . '  </url>' . "\n";
+
+        $artikels = (new ArtikelModel())
+            ->published()
+            ->orderBy('published_at', 'DESC')
+            ->findAll();
+
+        foreach ($artikels as $artikel) {
+            $artikelUrl = rtrim(base_url('artikel/' . $artikel['slug']), '/');
+            $artikelMod = ! empty($artikel['updated_at'])
+                ? date('c', strtotime($artikel['updated_at']))
+                : date('c', strtotime($artikel['published_at'] ?? 'now'));
+
+            $xml .= '  <url>' . "\n"
+                . '    <loc>' . htmlspecialchars($artikelUrl, ENT_XML1 | ENT_QUOTES, 'UTF-8') . '</loc>' . "\n"
+                . '    <lastmod>' . $artikelMod . '</lastmod>' . "\n"
+                . '    <changefreq>monthly</changefreq>' . "\n"
+                . '    <priority>0.7</priority>' . "\n"
+                . '  </url>' . "\n";
+        }
+
+        $xml .= '</urlset>' . "\n";
 
         return $this->response
             ->setHeader('Content-Type', 'application/xml; charset=UTF-8')

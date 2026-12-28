@@ -5,6 +5,8 @@ use CodeIgniter\Router\RouteCollection;
 /** @var RouteCollection $routes */
 $routes->get('/', 'Home::index');
 $routes->get('sitemap.xml', 'Home::sitemap');
+$routes->get('artikel', 'Artikel::index');
+$routes->get('artikel/(:segment)', 'Artikel::show/$1');
 $routes->get('login', 'Auth::login');
 $routes->post('login', 'Auth::login');
 $routes->get('logout', 'Auth::logout');
@@ -35,6 +37,14 @@ $routes->group('admin', ['filter' => 'adminauth'], static function (RouteCollect
     $routes->get('ulasan/(:num)/edit', 'Admin\Ulasan::edit/$1');
     $routes->post('ulasan/(:num)', 'Admin\Ulasan::update/$1');
     $routes->post('ulasan/(:num)/delete', 'Admin\Ulasan::delete/$1');
+
+    // Artikel
+    $routes->get('artikel', 'Admin\Artikel::index');
+    $routes->get('artikel/new', 'Admin\Artikel::new');
+    $routes->post('artikel', 'Admin\Artikel::create');
+    $routes->get('artikel/(:num)/edit', 'Admin\Artikel::edit/$1');
+    $routes->post('artikel/(:num)', 'Admin\Artikel::update/$1');
+    $routes->post('artikel/(:num)/delete', 'Admin\Artikel::delete/$1');
 
     // Update aplikasi (git pull + migrate)
     $routes->get('update', 'Admin\Update::index');
