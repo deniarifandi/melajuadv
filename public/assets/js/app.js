@@ -86,6 +86,20 @@
     const toggle=document.getElementById('menuToggle'),nav=document.getElementById('nav');
     toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Tutup menu':'Buka menu');toggle.innerHTML=open?'<svg class="ic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>':'<svg class="ic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'});
     nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Buka menu');toggle.innerHTML='<svg class="ic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'}));
+    const closeNavDropdowns=()=>{nav.querySelectorAll('.nav-dropdown.open').forEach(dd=>{dd.classList.remove('open');const b=dd.querySelector('.nav-dropbtn');if(b)b.setAttribute('aria-expanded','false')})};
+    nav.querySelectorAll('.nav-dropdown').forEach(dd=>{
+      const btn=dd.querySelector('.nav-dropbtn');
+      if(!btn)return;
+      btn.addEventListener('click',(e)=>{
+        e.stopPropagation();
+        const willOpen=!dd.classList.contains('open');
+        closeNavDropdowns();
+        if(willOpen){dd.classList.add('open');btn.setAttribute('aria-expanded','true')}
+      });
+    });
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNavDropdowns));
+    document.addEventListener('click',(e)=>{if(!nav.contains(e.target))closeNavDropdowns()});
+    document.addEventListener('keydown',(e)=>{if(e.key==='Escape')closeNavDropdowns()});
 
     // ---- Ulasan customer (dari database) ----
     const reviewItems=Array.isArray(window.MELAJU_REVIEWS)?window.MELAJU_REVIEWS:[];
