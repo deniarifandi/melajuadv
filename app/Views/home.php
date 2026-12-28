@@ -9,7 +9,9 @@
   <link rel="canonical" href="https://melajuadv.com/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="preload" as="image" href="<?= base_url('assets/img/hero-bromo.jpg') ?>" fetchpriority="high">
-  <link id="siteFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%2300c9ff%27%2F%3E%3Cpath%20d%3D%27M10%2045%2019%2017h7l6%2018%206-18h7l9%2028h-7l-5-18-6%2018h-7l-6-18-5%2018h-8Z%27%20fill%3D%27%23061014%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2758%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%277%27%20font-weight%3D%27700%27%20fill%3D%27%23061014%27%3EADV%3C%2Ftext%3E%3C%2Fsvg%3E"><link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%2300c9ff%27%2F%3E%3Cpath%20d%3D%27M10%2045%2019%2017h7l6%2018%206-18h7l9%2028h-7l-5-18-6%2018h-7l-6-18-5%2018h-8Z%27%20fill%3D%27%23061014%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2758%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%277%27%20font-weight%3D%27700%27%20fill%3D%27%23061014%27%3EADV%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <link rel="icon" type="image/png" sizes="48x48" href="<?= base_url('assets/img/logo.png') ?>">
+  <link rel="shortcut icon" type="image/png" href="<?= base_url('assets/img/logo.png') ?>">
+  <link rel="apple-touch-icon" href="<?= base_url('assets/img/apple-touch-icon.png') ?>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">

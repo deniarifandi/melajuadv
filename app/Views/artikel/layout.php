@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080c0e">
+  <link rel="icon" type="image/png" sizes="48x48" href="<?= base_url('assets/img/logo.png') ?>">
+  <link rel="shortcut icon" type="image/png" href="<?= base_url('assets/img/logo.png') ?>">
+  <link rel="apple-touch-icon" href="<?= base_url('assets/img/apple-touch-icon.png') ?>">
   <title><?= esc($title ?? 'Artikel — MELAJU ADV') ?></title>
   <meta name="description" content="<?= esc($description ?? 'Artikel dan tips rental trail Malang Bromo bersama MELAJU ADV.') ?>">
   <meta name="robots" content="index, follow, max-image-preview:large">
