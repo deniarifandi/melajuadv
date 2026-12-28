@@ -61,4 +61,34 @@ class Home extends BaseController
             'ulasan' => $ulasan,
         ]);
     }
+
+    public function sitemap()
+    {
+        $lastmod = null;
+
+        foreach ([new PaketTarifModel(), new GaleriModel(), new UlasanModel()] as $model) {
+            $row = $model->where('is_active', 1)->orderBy('updated_at', 'DESC')->first();
+
+            if (is_array($row) && ! empty($row['updated_at']) && ($lastmod === null || $row['updated_at'] > $lastmod)) {
+                $lastmod = $row['updated_at'];
+            }
+        }
+
+        $url          = rtrim(base_url('/'), '/') . '/';
+        $lastmodW3c   = $lastmod !== null ? date('c', strtotime($lastmod)) : date('c');
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
+            . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n"
+            . '  <url>' . "\n"
+            . '    <loc>' . htmlspecialchars($url, ENT_XML1 | ENT_QUOTES, 'UTF-8') . '</loc>' . "\n"
+            . '    <lastmod>' . $lastmodW3c . '</lastmod>' . "\n"
+            . '    <changefreq>weekly</changefreq>' . "\n"
+            . '    <priority>1.0</priority>' . "\n"
+            . '  </url>' . "\n"
+            . '</urlset>' . "\n";
+
+        return $this->response
+            ->setHeader('Content-Type', 'application/xml; charset=UTF-8')
+            ->setBody($xml);
+    }
 }
