@@ -222,6 +222,8 @@
     .brand-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
     .brand-name{font-family:"Montserrat","Space Grotesk","DM Sans",sans-serif;font-weight:700;font-size:25px;letter-spacing:.01em;color:#fff;white-space:nowrap;line-height:1.05}
     .brand-name em{font-style:normal;color:var(--cyan)}
+    .brand-subtitle{margin-top:4px;color:#d5dfe2;font-size:9px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap;line-height:1}
+    @media (max-width:700px){.brand-subtitle{margin-top:3px;font-size:7px}}
     .brand-tag{display:none!important}
     .ic-arrow{width:1em;height:1em;flex:none;vertical-align:-.12em}
     .button .ic-arrow,.header-cta .ic-arrow{width:15px;height:15px}
