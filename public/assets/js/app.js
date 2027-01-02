@@ -1,7 +1,8 @@
 (()=>{
-    if('scrollRestoration' in history)history.scrollRestoration='manual';
-    const forceTop=()=>window.scrollTo({top:0,left:0,behavior:'auto'});
-    forceTop(); window.addEventListener('load',()=>requestAnimationFrame(forceTop),{once:true}); window.addEventListener('pageshow',e=>{if(e.persisted)forceTop()});
+    const navigation=performance.getEntriesByType('navigation')[0];
+    if(navigation?.type==='reload'&&!location.hash){
+      window.addEventListener('pageshow',()=>requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'auto'})),{once:true});
+    }
     document.documentElement.classList.add('js');
     const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
     const escapeHtml=(value)=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));

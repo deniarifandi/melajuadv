@@ -566,6 +566,6 @@ $waBooking = $waBase . rawurlencode('Halo MELAJU ADV, saya ingin cek ketersediaa
     window.MELAJU_GALLERY = <?= json_encode($galeri, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
     window.MELAJU_REVIEWS = <?= json_encode($ulasan, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
   </script>
-  <script src="<?= base_url('assets/js/app.js') ?>" defer></script>
+  <script src="<?= base_url('assets/js/app.js') . '?v=' . filemtime(FCPATH . 'assets/js/app.js') ?>" defer></script>
 </body>
 </html>

@@ -52,7 +52,7 @@
     .order-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
     .order-actions .button{min-width:160px;cursor:pointer}
     .order-back{display:inline-block;margin-top:22px;font-size:12px}
-    @media(max-width:600px){.order-page{padding:22px 0 42px}.order-fields{grid-template-columns:1fr;gap:14px}.order-field.full{grid-column:auto}.order-field input:not([type=radio]):not([type=checkbox]),.order-field textarea{font-size:16px}.order-actions{display:grid}.order-actions .button{width:100%;min-height:48px}}
+    @media(max-width:600px){.order-page{padding:22px 0 42px}.order-fields{grid-template-columns:1fr;gap:14px}.order-field.full{grid-column:auto}.order-field input:not([type=radio]):not([type=checkbox]),.order-field textarea{font-size:16px}.order-actions{display:flex;gap:10px}.order-actions .button{width:auto;min-width:0;min-height:44px;padding:0 14px;font-size:12px}}
     @media(max-width:380px){.order-shell{width:calc(100% - 24px)}.order-card{padding:18px}.order-consent{padding:13px}.order-field label,.order-field legend{letter-spacing:.04em}}
   </style>
 </head>
