@@ -407,3 +407,6 @@
 @media (max-width:700px){
   .nav-dropbtn{font-size:13px!important;padding:12px 4px!important}
 }
+.hero-actions .booking-cta{flex:1 1 100%;width:100%;min-height:60px;padding:0 24px;font-size:16px;letter-spacing:.04em;box-shadow:0 10px 30px rgba(0,201,255,.25)}
+.hero-actions .booking-cta:hover{box-shadow:0 14px 36px rgba(0,201,255,.4)}
+.hero-actions .booking-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
