@@ -5,6 +5,8 @@ use CodeIgniter\Router\RouteCollection;
 /** @var RouteCollection $routes */
 $routes->get('/', 'Home::index');
 $routes->get('sitemap.xml', 'Home::sitemap');
+$routes->get('pemesanan', 'Pemesanan::index');
+$routes->post('pemesanan', 'Pemesanan::submit');
 $routes->get('artikel', 'Artikel::index');
 $routes->get('artikel/(:segment)', 'Artikel::show/$1');
 $routes->get('login', 'Auth::login');
