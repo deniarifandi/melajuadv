@@ -135,12 +135,12 @@ $waBooking = $waBase . rawurlencode('Halo MELAJU ADV, saya ingin cek ketersediaa
           </div>
         </div>
         <a class="nav-mobile-only" href="<?= base_url('login') ?>">Login Admin</a>
-        <a class="nav-mobile-only button button-cyan" href="<?= base_url('pemesanan') ?>">Pesan Sekarang</a>
+        <a class="nav-mobile-only button button-cyan" href="<?= base_url('pemesanan') ?>">Formulir Booking</a>
       </nav>
 
       <div class="header-actions">
         <a class="button button-ghost" href="<?= base_url('login') ?>">Login</a>
-        <a class="button button-cyan" href="<?= base_url('pemesanan') ?>">Pesan Sekarang</a>
+        <a class="button button-cyan" href="<?= base_url('pemesanan') ?>">Formulir Booking</a>
       </div>
     </div>
   </header>
@@ -154,12 +154,11 @@ $waBooking = $waBase . rawurlencode('Halo MELAJU ADV, saya ingin cek ketersediaa
       <div class="hero-overlay"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">Rental Trail Malang · Bromo · Lawang</span>
-          <h1>Sewa Honda CRF 150L untuk <span class="accent">Petualangan Malang &amp; Bromo</span></h1>
+          <span class="eyebrow">Melaju ADV Official Website</span>
+          <h1>MELAJU ADV</h1>
           <p class="hero-lede">Jelajahi Bromo, Malang, dan sekitarnya dengan motor trail yang terawat. Tarif transparan, proses cepat, unit siap berangkat dari Lawang.</p>
           <div class="hero-actions">
-            <a class="button button-cyan button-lg" href="<?= base_url('pemesanan') ?>">Pesan Sekarang <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="button button-outline button-lg" href="<?= esc($waGeneral, 'attr') ?>" target="_blank" rel="noopener">Konsultasi via WhatsApp</a>
+            <a class="button button-cyan button-lg" href="<?= base_url('pemesanan') ?>">Formulir Booking <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           <ul class="hero-trust">
             <li><span class="stars" aria-hidden="true">★★★★★</span> 5.0 di Google Maps</li>
