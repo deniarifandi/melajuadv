@@ -9,6 +9,15 @@ $waBooking = $waBase . rawurlencode('Halo MELAJU ADV, saya ingin cek ketersediaa
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080c0e">
+  <script>
+    (() => {
+      const navigation = performance.getEntriesByType?.('navigation')?.[0];
+      const isReload = navigation?.type === 'reload' || performance.navigation?.type === 1;
+      const resetToTop = isReload && !location.hash;
+      if ('scrollRestoration' in history) history.scrollRestoration = resetToTop ? 'manual' : 'auto';
+      if (resetToTop) document.documentElement.dataset.scrollReset = 'top';
+    })();
+  </script>
   <meta name="description" content="Sewa Honda CRF 150L untuk rental trail Malang &amp; Bromo dari Lawang. Layanan 24 jam, tarif jelas mulai Rp200.000, pesan cepat via WhatsApp.">
   <meta name="keywords" content="rental trail Bromo, rental motor trail Malang, sewa Honda CRF 150L, sewa trail Lawang, MELAJU ADV">
   <link rel="canonical" href="https://melajuadv.com/">

@@ -1,7 +1,16 @@
 (()=>{
-    const navigation=performance.getEntriesByType('navigation')[0];
-    if(navigation?.type==='reload'&&!location.hash){
-      window.addEventListener('pageshow',()=>requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:'auto'})),{once:true});
+    if(document.documentElement.dataset.scrollReset==='top'){
+      const resetScroll=()=>{
+        const root=document.documentElement;
+        const previousBehavior=root.style.scrollBehavior;
+        root.style.scrollBehavior='auto';
+        window.scrollTo(0,0);
+        requestAnimationFrame(()=>{
+          root.style.scrollBehavior=previousBehavior;
+          if('scrollRestoration' in history)history.scrollRestoration='auto';
+        });
+      };
+      window.addEventListener('pageshow',resetScroll,{once:true});
     }
     document.documentElement.classList.add('js');
     const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
