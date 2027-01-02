@@ -410,3 +410,6 @@
 .hero-actions .booking-cta{flex:1 1 100%;width:100%;min-height:60px;padding:0 24px;font-size:16px;letter-spacing:.04em;box-shadow:0 10px 30px rgba(0,201,255,.25)}
 .hero-actions .booking-cta:hover{box-shadow:0 14px 36px rgba(0,201,255,.4)}
 .hero-actions .booking-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.booking-cta .booking-cursor{width:20px;height:20px;flex:none;animation:bookingCursorMove 1.25s ease-in-out infinite}
+@keyframes bookingCursorMove{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,3px)}}
+@media(prefers-reduced-motion:reduce){.booking-cta .booking-cursor{animation:none}}
