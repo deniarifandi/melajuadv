@@ -27,26 +27,26 @@
     .order-card{position:relative;padding:clamp(20px,4vw,36px);border:1px solid rgba(0,201,255,.25);background:linear-gradient(145deg,rgba(0,201,255,.055),#101619 50%,#0b1012);box-shadow:0 24px 70px rgba(0,0,0,.35)}
     .order-card:before{position:absolute;top:-1px;left:28px;width:76px;height:2px;background:var(--cyan);box-shadow:0 0 16px var(--cyan);content:""}
     .order-card h1{margin:8px 0;font:600 clamp(28px,5vw,40px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-.035em;text-transform:none}
-    .order-lead{max-width:65ch;margin:0 0 24px;color:#bdc9cc;font-size:13px}
-    .order-alert{margin:0 0 20px;padding:13px 15px;border:1px solid;font-size:13px}
+    .order-lead{max-width:65ch;margin:0 0 24px;color:#bdc9cc;font-size:14px}
+    .order-alert{margin:0 0 20px;padding:13px 15px;border:1px solid;font-size:14px}
     .order-alert.success{border-color:rgba(107,226,255,.4);background:rgba(0,201,255,.08);color:#c8f4ff}
     .order-alert.error{border-color:rgba(255,99,99,.45);background:rgba(255,60,60,.1);color:#ffc9c9}
     .order-alert ul{margin:6px 0 0;padding-left:20px}
     .order-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
     .order-field{min-width:0}
     .order-field.full{grid-column:1/-1}
-    .order-field label,.order-field legend{display:block;margin:0 0 7px;color:#d4dfe2;font-size:11px;font-weight:800;letter-spacing:.07em}
-    .order-field input:not([type=radio]):not([type=checkbox]),.order-field textarea{width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--line);border-radius:0;background:rgba(0,0,0,.25);color:var(--white);font:inherit;font-size:14px}
+    .order-field label,.order-field legend{display:block;margin:0 0 7px;color:#d4dfe2;font-size:12px;font-weight:800;letter-spacing:.07em}
+    .order-field input:not([type=radio]):not([type=checkbox]),.order-field textarea{width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--line);border-radius:0;background:rgba(0,0,0,.25);color:var(--white);font:inherit;font-size:15px}
     .order-field textarea{min-height:82px;resize:vertical}
     .order-field input:focus,.order-field textarea:focus{border-color:var(--cyan);outline:2px solid rgba(0,201,255,.18);outline-offset:1px}
-    .order-hint{margin:5px 0 0;color:var(--muted);font-size:11px}
+    .order-hint{margin:5px 0 0;color:var(--muted);font-size:12px}
     fieldset.order-field{min-width:0;margin:0;padding:0;border:0}
     .choice-list{display:grid;gap:8px}
-    .choice{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);color:#e4ebed;font-size:13px;line-height:1.4;cursor:pointer}
+    .choice{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);color:#e4ebed;font-size:14px;line-height:1.4;cursor:pointer}
     .choice input{flex:none;margin:2px 0 0;accent-color:var(--cyan)}
     .choice:has(input:checked){border-color:rgba(0,201,255,.55);background:rgba(0,201,255,.07)}
     .order-consent{margin:22px 0;padding:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.025)}
-    .order-consent p{margin:0 0 12px;color:#d5dfe2;font-size:12px;line-height:1.6}
+    .order-consent p{margin:0 0 12px;color:#d5dfe2;font-size:13px;line-height:1.6}
     .order-consent a,.order-back{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
     .order-consent .choice{padding:0;border:0;background:transparent;font-weight:800}
     .order-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -68,7 +68,7 @@
         <span><strong>MELAJU <em>ADV</em></strong><small>Rental Trail Bromo</small></span>
       </a>
       <section class="order-card" aria-labelledby="orderTitle">
-        <div class="eyebrow">MELAJU ADV · Lawang, Malang</div>
+        <div class="eyebrow">MELAJU ADV</div>
         <h1 id="orderTitle">Formulir Booking</h1>
         <p class="order-lead">Pastikan seluruh kolom terisi lengkap dan benar. Data yang tidak sesuai identitas dapat menghambat proses verifikasi booking.</p>
 

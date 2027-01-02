@@ -66,6 +66,10 @@
     .badge.off{color:#ffc7c7;border-color:rgba(255,107,107,.4);background:rgba(255,107,107,.07)}
     .badge.cyan{color:#b9f1ff;border-color:rgba(0,201,255,.45);background:rgba(0,201,255,.08)}
     .price-strong{font-weight:800;white-space:nowrap}
+    .copy-action{display:grid;gap:6px;min-width:128px}
+    .copy-feedback{min-height:1em}
+    .copy-feedback.success{color:#bdf3d6}
+    .copy-feedback.error{color:#ffc7c7}
     .empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
     .form-card{max-width:760px;border:1px solid var(--line);background:var(--panel2);padding:24px}
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}

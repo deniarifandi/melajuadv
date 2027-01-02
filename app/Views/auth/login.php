@@ -43,7 +43,7 @@
       <img src="<?= base_url('assets/img/logo.png') ?>" alt="Logo MELAJU ADV">
       <strong>MELAJU <em>ADV</em></strong>
     </div>
-    <h1>Login Admin</h1>
+    <h1>Login KHUSUS ADMIN</h1>
     <p class="lead">Masuk untuk mengelola situs MELAJU ADV.</p>
 
     <?php if (session()->getFlashdata('error')): ?>
