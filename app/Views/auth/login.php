@@ -35,6 +35,7 @@
     .btn:hover{background:#67ddff;transform:translateY(-1px)}
     .back{display:inline-block;margin-top:18px;font-size:12px;color:var(--muted)}
     .back:hover{color:var(--cyan)}
+    @media(max-width:380px){body{padding:16px}.card{padding:22px}.brand{gap:9px;margin-bottom:18px}.brand img{width:42px;height:42px}.brand strong{font-size:20px}h1{font-size:clamp(22px,7vw,26px)}.btn{min-height:48px}}
   </style>
 </head>
 <body>

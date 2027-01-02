@@ -413,3 +413,9 @@
 .booking-cta .booking-cursor{width:20px;height:20px;flex:none;animation:bookingCursorMove 1.25s ease-in-out infinite}
 @keyframes bookingCursorMove{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,3px)}}
 @media(prefers-reduced-motion:reduce){.booking-cta .booking-cursor{animation:none}}
+@media(max-width:700px){
+  .nav a{display:flex;align-items:center;min-height:44px}
+  .nav-dropbtn{min-height:44px}
+  .nav-submenu a{display:flex!important;align-items:center;min-height:44px}
+  .contact-grid{grid-template-columns:1fr}
+}

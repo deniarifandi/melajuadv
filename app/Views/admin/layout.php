@@ -81,16 +81,18 @@
     .order-detail-wide{grid-column:span 2}
     .order-detail>span{display:block;margin-bottom:5px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
     .order-detail>strong{display:block;color:#e9eff0;font-size:13px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+    .table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+    .table-wrap table{min-width:640px}
     .empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
     .form-card{max-width:760px;border:1px solid var(--line);background:var(--panel2);padding:24px}
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .field{display:flex;flex-direction:column;gap:6px}
+    .field{min-width:0;display:flex;flex-direction:column;gap:6px}
     .field.full{grid-column:1/-1}
     label{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#cbd6d9}
     input[type=text],input[type=number],input[type=url],textarea,select{width:100%;padding:11px 12px;background:rgba(0,0,0,.28);border:1px solid var(--line);color:var(--white);font:inherit;font-size:13px;outline:none;border-radius:3px}
     input[type=text]:focus,input[type=number]:focus,input[type=url]:focus,textarea:focus,select:focus{border-color:var(--cyan)}
     textarea{min-height:120px;resize:vertical}
-    input[type=file]{font:inherit;font-size:12px;color:#cbd6d9}
+    input[type=file]{max-width:100%;min-width:0;font:inherit;font-size:12px;color:#cbd6d9}
     .hint{color:var(--muted);font-size:11px}
     .check{display:flex;align-items:center;gap:9px;font-size:13px;color:#e2eaec;padding-top:22px}
     .check input{width:17px;height:17px;accent-color:var(--cyan)}
@@ -106,8 +108,8 @@
     .info-item{padding:16px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
     .info-item small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
     .info-item strong{font-size:13px;overflow-wrap:anywhere}
-    @media(max-width:860px){.info-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.order-details{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding:12px 16px}.nav{margin-left:0;order:3;width:100%}.top-actions{margin-left:auto}.wrap{width:calc(100% - 28px)}}
-    @media(max-width:560px){.order-submission{padding:15px}.order-submission-head{display:grid;gap:14px}.order-details{grid-template-columns:1fr}.order-detail-wide{grid-column:auto}.copy-action{min-width:0}.copy-action .btn{width:100%}}
+    @media(max-width:860px){.info-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.order-details{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding:12px 16px}.nav{margin-left:0;order:3;width:100%}.nav a{display:inline-flex;align-items:center;min-height:44px}.top-actions{margin-left:auto}.top-actions .btn{min-height:42px}.wrap{width:calc(100% - 28px)}}
+    @media(max-width:560px){.wrap{width:calc(100% - 24px)}.page-head{align-items:stretch}.page-head> .btn,.page-head>form .btn{min-height:44px}.btn-sm{min-height:40px}.form-card{padding:18px}.field input:not([type=checkbox]):not([type=radio]),.field select{min-height:44px}.form-actions .btn{min-height:44px}.order-submission{padding:15px}.order-submission-head{display:grid;gap:14px}.order-details{grid-template-columns:1fr}.order-detail-wide{grid-column:auto}.copy-action{min-width:0}.copy-action .btn{width:100%}}
   </style>
 </head>
 <body>
