@@ -32,7 +32,7 @@
   <meta name="twitter:description" content="Sewa Honda CRF 150L untuk rental trail Malang &amp; Bromo dari Lawang. Layanan 24 jam, tarif jelas mulai Rp200.000.">
   <meta name="twitter:image" content="https://melajuadv.com/assets/img/og-image.jpg">
   <title>Rental Trail Malang Bromo &amp; Sewa CRF 150L — MELAJU ADV</title>
-  <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+  <link rel="stylesheet" href="<?= base_url('assets/css/app.css') . '?v=' . filemtime(FCPATH . 'assets/css/app.css') ?>">
   <script>document.documentElement.classList.add('js');</script>
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

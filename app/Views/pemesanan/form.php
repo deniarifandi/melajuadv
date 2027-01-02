@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
+  <link rel="stylesheet" href="<?= base_url('assets/css/app.css') . '?v=' . filemtime(FCPATH . 'assets/css/app.css') ?>">
   <style>
     body{min-height:100vh;background:radial-gradient(ellipse at 82% 0,rgba(0,201,255,.12),transparent 42%),var(--bg)}
     .order-page{padding:32px 0 64px}

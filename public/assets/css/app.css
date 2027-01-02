@@ -418,10 +418,10 @@
   .nav-dropbtn{min-height:44px}
   .nav-submenu a{display:flex!important;align-items:center;min-height:44px}
   .contact-grid{grid-template-columns:1fr}
-  .hero-actions .booking-cta{flex:0 1 340px;width:min(100%,340px);max-width:100%;min-height:48px;padding:0 16px;gap:8px;font-size:13px}
-  .booking-cta .booking-cursor{width:16px;height:16px}
+  .hero-actions .booking-cta{flex:0 1 auto;width:fit-content;max-width:100%;min-height:44px;margin-inline:auto;padding:0 12px;gap:7px;font-size:12px;white-space:nowrap}
+  .booking-cta .booking-cursor{width:14px;height:14px}
 }
 @media(max-width:370px){
-  .hero-actions .booking-cta{min-height:46px;padding:0 14px;font-size:12px}
-  .booking-cta .booking-cursor{width:15px;height:15px}
+  .hero-actions .booking-cta{padding:0 10px;font-size:11px}
+  .booking-cta .booking-cursor{width:13px;height:13px}
 }
