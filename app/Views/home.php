@@ -561,14 +561,9 @@ $waBooking = $waBase . rawurlencode('Halo MELAJU ADV, saya ingin cek ketersediaa
     </div>
   </footer>
 
-  <a class="floating-wa" href="<?= esc($waGeneral, 'attr') ?>" target="_blank" rel="noopener" aria-label="Hubungi MELAJU ADV di WhatsApp" title="WhatsApp">
+  <a class="floating-wa" href="<?= esc($waBooking, 'attr') ?>" target="_blank" rel="noopener" aria-label="Hubungi MELAJU ADV di WhatsApp" title="WhatsApp">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.3 28.7l6.5-1.7A12.8 12.8 0 1 0 16 3.2Zm0 23.4c-2 0-4-.5-5.7-1.6l-.4-.2-3.8 1 1-3.7-.3-.4A10.5 10.5 0 1 1 16 26.6Zm5.8-7.8c-.3-.2-1.8-.9-2-1s-.5-.2-.7.2c-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-1.9-1-3.1-1.8-4.3-4-.3-.5.3-.5.8-1.6.1-.2.1-.4 0-.6l-.9-2.1c-.2-.5-.4-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.8 2 .9 2.8.9 3.8.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"/></svg>
   </a>
-
-  <div class="mobile-cta" aria-label="Aksi cepat pemesanan">
-    <a class="button button-cyan" href="<?= base_url('pemesanan') ?>">Pesan Sekarang</a>
-    <a class="button button-wa" href="<?= esc($waBooking, 'attr') ?>" target="_blank" rel="noopener">WhatsApp</a>
-  </div>
 
   <script>
     window.MELAJU_ASSETS = <?= json_encode($assets, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
