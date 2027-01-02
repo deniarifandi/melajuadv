@@ -106,6 +106,7 @@
       <a class="<?= str_starts_with($currentPath, 'admin/tarif') ? 'active' : '' ?>" href="<?= base_url('admin/tarif') ?>">Tarif</a>
       <a class="<?= str_starts_with($currentPath, 'admin/galeri') ? 'active' : '' ?>" href="<?= base_url('admin/galeri') ?>">Galeri</a>
       <a class="<?= str_starts_with($currentPath, 'admin/ulasan') ? 'active' : '' ?>" href="<?= base_url('admin/ulasan') ?>">Ulasan</a>
+      <a class="<?= str_starts_with($currentPath, 'admin/pemesanan') ? 'active' : '' ?>" href="<?= base_url('admin/pemesanan') ?>">Pemesanan</a>
       <a class="<?= str_starts_with($currentPath, 'admin/artikel') ? 'active' : '' ?>" href="<?= base_url('admin/artikel') ?>">Artikel</a>
       <a class="<?= str_starts_with($currentPath, 'admin/update') ? 'active' : '' ?>" href="<?= base_url('admin/update') ?>">Update</a>
     </nav>

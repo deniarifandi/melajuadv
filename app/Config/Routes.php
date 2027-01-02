@@ -40,6 +40,9 @@ $routes->group('admin', ['filter' => 'adminauth'], static function (RouteCollect
     $routes->post('ulasan/(:num)', 'Admin\Ulasan::update/$1');
     $routes->post('ulasan/(:num)/delete', 'Admin\Ulasan::delete/$1');
 
+    // Formulir pemesanan
+    $routes->get('pemesanan', 'Admin\Pemesanan::index');
+
     // Artikel
     $routes->get('artikel', 'Admin\Artikel::index');
     $routes->get('artikel/new', 'Admin\Artikel::new');
