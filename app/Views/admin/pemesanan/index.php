@@ -9,77 +9,79 @@
   </div>
 </div>
 
-<div class="panel">
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Waktu Masuk</th>
-          <th>Pemesan &amp; Kontak</th>
-          <th>Alamat</th>
-          <th>Tanggal Sewa</th>
-          <th>Tujuan</th>
-          <th>Jaminan</th>
-          <th>Durasi</th>
-          <th>Unit</th>
-          <th>Persetujuan</th>
-          <th>Konfirmasi WA</th>
-        </tr>
-      </thead>
-      <tbody>
-        <?php if ($pemesanan === []): ?>
-          <tr><td colspan="10" class="empty">Belum ada formulir pemesanan yang masuk.</td></tr>
-        <?php endif; ?>
-        <?php foreach ($pemesanan as $item): ?>
-          <?php $submittedAt = ! empty($item['created_at']) ? strtotime($item['created_at']) : false; ?>
-          <?php $copyMessage = implode("\n", [
-              'Halo ' . $item['nama_lengkap'] . ', kami dari MELAJU ADV. Kami menerima formulir pemesanan Anda dengan detail berikut:',
-              '',
-              'Tanggal sewa: ' . $item['tanggal'],
-              'Pukul pengambilan: ' . substr($item['pukul_pengambilan'], 0, 5),
-              'Tujuan: ' . $item['tujuan_destinasi'],
-              'Durasi: ' . $item['durasi_sewa'],
-              'Jumlah unit: ' . $item['jumlah_unit'] . ' unit',
-              'Jaminan: ' . $item['jaminan'],
-              '',
-              'Mohon konfirmasi apakah data tersebut sudah benar. Ketersediaan unit akan kami informasikan setelah pengecekan. Terima kasih.',
-          ]); ?>
-          <tr>
-            <td class="muted small" style="white-space:nowrap">
-              <?= $submittedAt !== false ? esc(date('d/m/Y H:i', $submittedAt)) : '—' ?>
-            </td>
-            <td>
-              <strong><?= esc($item['nama_lengkap']) ?></strong>
-              <div class="muted small"><?= esc($item['nomor_telepon']) ?></div>
-              <div class="muted small"><?= esc($item['email']) ?></div>
-            </td>
-            <td style="min-width:220px"><?= esc($item['alamat_lengkap']) ?></td>
-            <td style="white-space:nowrap">
-              <strong><?= esc($item['tanggal']) ?></strong>
-              <div class="muted small"><?= esc(substr($item['pukul_pengambilan'], 0, 5)) ?></div>
-            </td>
-            <td><?= esc($item['tujuan_destinasi']) ?></td>
-            <td><?= esc($item['jaminan']) ?></td>
-            <td><?= esc($item['durasi_sewa']) ?></td>
-            <td style="white-space:nowrap"><?= (int) $item['jumlah_unit'] ?> Unit</td>
-            <td>
-              <?php if ((int) $item['syarat_disetujui'] === 1): ?>
-                <span class="badge ok">Setuju</span>
-              <?php else: ?>
-                <span class="badge off">Belum</span>
-              <?php endif; ?>
-            </td>
-            <td>
-              <div class="copy-action">
-                <button class="btn btn-cyan btn-sm js-copy-order" type="button" data-copy-message="<?= base64_encode($copyMessage) ?>">Salin pesan</button>
-                <span class="copy-feedback muted small" role="status" aria-live="polite"></span>
-              </div>
-            </td>
-          </tr>
-        <?php endforeach; ?>
-      </tbody>
-    </table>
-  </div>
+<div class="order-list">
+  <?php if ($pemesanan === []): ?>
+    <div class="panel empty">Belum ada formulir pemesanan yang masuk.</div>
+  <?php endif; ?>
+  <?php foreach ($pemesanan as $item): ?>
+    <?php $submittedAt = ! empty($item['created_at']) ? strtotime($item['created_at']) : false; ?>
+    <?php $copyMessage = implode("\n", [
+        'Halo ' . $item['nama_lengkap'] . ', kami dari MELAJU ADV. Kami menerima formulir pemesanan Anda dengan detail berikut:',
+        '',
+        'Tanggal sewa: ' . $item['tanggal'],
+        'Pukul pengambilan: ' . substr($item['pukul_pengambilan'], 0, 5),
+        'Tujuan: ' . $item['tujuan_destinasi'],
+        'Durasi: ' . $item['durasi_sewa'],
+        'Jumlah unit: ' . $item['jumlah_unit'] . ' unit',
+        'Jaminan: ' . $item['jaminan'],
+        '',
+        'Mohon konfirmasi apakah data tersebut sudah benar. Ketersediaan unit akan kami informasikan setelah pengecekan. Terima kasih.',
+    ]); ?>
+    <article class="order-submission">
+      <header class="order-submission-head">
+        <div class="order-customer">
+          <div class="eyebrow">Pemesanan masuk<?= $submittedAt !== false ? ' · ' . esc(date('d/m/Y H:i', $submittedAt)) : '' ?></div>
+          <h2><?= esc($item['nama_lengkap']) ?></h2>
+          <div class="order-contact">
+            <span><?= esc($item['nomor_telepon']) ?></span>
+            <span><?= esc($item['email']) ?></span>
+          </div>
+        </div>
+        <div class="copy-action">
+          <button class="btn btn-cyan js-copy-order" type="button" data-copy-message="<?= base64_encode($copyMessage) ?>">Salin pesan WA</button>
+          <span class="copy-feedback muted small" role="status" aria-live="polite"></span>
+        </div>
+      </header>
+      <div class="order-details" aria-label="Detail pemesanan">
+        <div class="order-detail order-detail-wide">
+          <span>Alamat</span>
+          <strong><?= esc($item['alamat_lengkap']) ?></strong>
+        </div>
+        <div class="order-detail order-detail-wide">
+          <span>Tujuan / destinasi</span>
+          <strong><?= esc($item['tujuan_destinasi']) ?></strong>
+        </div>
+        <div class="order-detail">
+          <span>Tanggal sewa</span>
+          <strong><?= esc($item['tanggal']) ?></strong>
+        </div>
+        <div class="order-detail">
+          <span>Pukul pengambilan</span>
+          <strong><?= esc(substr($item['pukul_pengambilan'], 0, 5)) ?></strong>
+        </div>
+        <div class="order-detail">
+          <span>Jaminan</span>
+          <strong><?= esc($item['jaminan']) ?></strong>
+        </div>
+        <div class="order-detail">
+          <span>Durasi sewa</span>
+          <strong><?= esc($item['durasi_sewa']) ?></strong>
+        </div>
+        <div class="order-detail">
+          <span>Jumlah unit</span>
+          <strong><?= (int) $item['jumlah_unit'] ?> Unit</strong>
+        </div>
+        <div class="order-detail">
+          <span>Persetujuan syarat</span>
+          <?php if ((int) $item['syarat_disetujui'] === 1): ?>
+            <strong><span class="badge ok">Setuju</span></strong>
+          <?php else: ?>
+            <strong><span class="badge off">Belum</span></strong>
+          <?php endif; ?>
+        </div>
+      </div>
+    </article>
+  <?php endforeach; ?>
 </div>
 <script>
   document.querySelectorAll('.js-copy-order').forEach((button) => {

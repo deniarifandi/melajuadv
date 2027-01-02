@@ -70,6 +70,17 @@
     .copy-feedback{min-height:1em}
     .copy-feedback.success{color:#bdf3d6}
     .copy-feedback.error{color:#ffc7c7}
+    .order-list{display:grid;gap:14px}
+    .order-submission{min-width:0;padding:20px;border:1px solid rgba(0,201,255,.2);background:linear-gradient(145deg,rgba(0,201,255,.035),var(--panel2) 55%)}
+    .order-submission-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+    .order-customer h2{margin:6px 0;font-family:"Space Grotesk",sans-serif;font-size:20px;line-height:1.25}
+    .order-contact{display:flex;flex-wrap:wrap;gap:6px 16px;color:#c5d0d3;font-size:12px}
+    .order-contact span{overflow-wrap:anywhere}
+    .order-details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .order-detail{min-width:0;padding:11px 12px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025)}
+    .order-detail-wide{grid-column:span 2}
+    .order-detail>span{display:block;margin-bottom:5px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .order-detail>strong{display:block;color:#e9eff0;font-size:13px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
     .empty{padding:28px;text-align:center;color:var(--muted);font-size:13px}
     .form-card{max-width:760px;border:1px solid var(--line);background:var(--panel2);padding:24px}
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -95,7 +106,8 @@
     .info-item{padding:16px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
     .info-item small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
     .info-item strong{font-size:13px;overflow-wrap:anywhere}
-    @media(max-width:860px){.info-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.top{padding:12px 16px}.nav{margin-left:0;order:3;width:100%}.top-actions{margin-left:auto}.wrap{width:calc(100% - 28px)}}
+    @media(max-width:860px){.info-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.order-details{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding:12px 16px}.nav{margin-left:0;order:3;width:100%}.top-actions{margin-left:auto}.wrap{width:calc(100% - 28px)}}
+    @media(max-width:560px){.order-submission{padding:15px}.order-submission-head{display:grid;gap:14px}.order-details{grid-template-columns:1fr}.order-detail-wide{grid-column:auto}.copy-action{min-width:0}.copy-action .btn{width:100%}}
   </style>
 </head>
 <body>
